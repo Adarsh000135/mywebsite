@@ -1,25 +1,70 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
+<style>
+  .product {
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 10px;
+    width: 45%;
+    float: left;
+    box-sizing: border-box;
+  }
+  .product img {
+    width: 100%;
+  }
+    </style> 
   <title>Meri Website</title>
 </head>
 <body>
   <h1>Namaste Duniya!</h1>
   <p>Yeh meri pehli coding website hai.</p>
+<input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
 
+<script>
+function searchProducts() {
+  var query = document.getElementById("searchBox").value.toLowerCase();
+  var products = document.getElementsByClassName("product");
+  for (var i = 0; i < products.length; i++) {
+    var name = products[i].innerText.toLowerCase();
+    if (name.indexOf(query) > -1) {
+      products[i].style.display = "block";
+    } else {
+      products[i].style.display = "none";
+    }
+  }
+}
+</script>
   <h2>Our Products</h2>
 
   <div class="product">
     <img src="https://via.placeholder.com/150" alt="Product 1">
     <h3>Blue Cotton T-Shirt</h3>
-    <p>₹499</p>
+   <p>₹499</p>
+ <button onclick="window.location='https://wa.me/917033723989?text=I want to order the Blue Cotton T-Shirt';">Buy Now</button>
   </div>
 
   <div class="product">
     <img src="https://via.placeholder.com/150" alt="Product 2">
     <h3>Kurti Set</h3>
-    <p>₹799</p>
+   <p>₹799</p>
+<button onclick="window.location='https://wa.me/917033723989?text=I want to order the Kurti Set';">Buy Now</button>
+ <div class="product">
+  <img src="https://via.placeholder.com/150" alt="Cotton Saree">
+  <h3>Cotton Saree</h3>
+  <p>₹699</p>
+  <button onclick="window.location='https://wa.me/917033723989?text=I want to order the Cotton Saree';">Buy Now</button>
+ </div>
   </div>
+<h2>Customer Reviews</h2>
+<h3>Add Your Review</h3>
+<form>
+  <input type="text" placeholder="Your name"><br>
+  <textarea placeholder="Write your review"></textarea><br>
+  <button type="submit">Submit Review</button>
+</form>
+  <p>⭐️⭐️⭐️⭐️⭐️ Bahut achhi product!</p>
+<p>⭐️⭐️⭐️⭐️ Good Quality and Fast Delivery.</p>
 </body>
 </html>
